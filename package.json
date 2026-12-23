@@ -1,0 +1,10 @@
+{
+  "name": "1v1-gg-showcase",
+  "private": true,
+  "description": "Three standalone mini-games from 1v1.gg",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/rounds.js && node --check src/demo.js && node --test"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,155 @@
+@font-face {
+  font-family: DM;
+  src: url("assets/dm-sans.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --paper: #fff6e3;
+  --muted: #afafb7;
+  --amber: #ffb63f;
+  --edge: #323439;
+  --bg: #111214;
+  --panel: #191a1e;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0 auto;
+  width: min(94%, 1020px);
+  background: var(--bg);
+  color: var(--paper);
+  font: 500 16px/1.45 DM, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+button, a {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  min-height: 40px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible, a:focus-visible { outline: 3px solid white; outline-offset: 3px }
+header, .brand, .seed, .score, .foot, #choices button, header a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header { padding: 18px 0; border-bottom: 1px solid var(--edge) }
+.brand { font: bold 29px/1 monospace; letter-spacing: -2px }
+.brand img { margin-right: 10px }
+.brand span, header a, #shuffle:hover, #reset:hover { color: var(--amber) }
+header a { text-decoration: none; gap: 7px; font-weight: 700 }
+header a:hover { color: var(--paper) }
+main {
+  display: grid;
+  grid-template-columns: minmax(238px, 310px) minmax(0, 570px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 6%;
+  padding: clamp(22px, 5vh, 60px) 2%;
+}
+h1 { margin: 0; font-size: clamp(31px, 3.5vw, 46px); letter-spacing: -.06em; line-height: 1.15 }
+p { color: var(--muted); margin: 13px 0 28px; text-wrap: pretty; line-height: 1.6 }
+#choices { display: grid; gap: 9px }
+#choices button {
+  justify-content: start;
+  gap: 15px;
+  padding: 15px 18px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 700;
+}
+#choices svg { width: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round }
+#choices button:hover { background: var(--panel) }
+#choices [aria-pressed=true] { color: var(--amber); border-color: var(--amber); background: #ffb63f0c }
+.seed { border-top: 1px solid var(--edge); margin-top: 25px; padding-top: 10px; font-size: 14px; color: var(--muted) }
+#seed { margin-left: 6px; color: var(--paper); font: 600 14px monospace }
+#shuffle span { margin-left: 4px; font-size: 17px }
+section { border: 1px solid #37383d; border-radius: 20px; overflow: hidden; background: var(--panel) }
+.score, .foot { padding: 0 22px; background: #1d1e22 }
+.score { min-height: 54px; font-size: 18px; letter-spacing: -.02em }
+#time { font-weight: 700; color: var(--amber) }
+.track { background: var(--edge); height: 3px }
+#bar { height: 100%; background: var(--amber); transform-origin: left }
+#board {
+  display: grid;
+  position: relative;
+  aspect-ratio: 1.25;
+  background: radial-gradient(#303137 1px, transparent 1.4px) center / 20px 20px;
+  user-select: none;
+  touch-action: manipulation;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  text-align: center;
+  background: radial-gradient(ellipse, var(--panel) 30%, transparent 85%);
+}
+.intro h2 { font-size: clamp(26px, 3.6vw, 46px); line-height: 1.1; margin: 0; letter-spacing: -.055em }
+.intro p { margin: 0; max-width: 31ch }
+.start {
+  background: var(--amber);
+  color: #201806;
+  border-radius: 9px;
+  padding: 12px 28px;
+  font-weight: 800;
+  margin-top: 9px;
+}
+.start:hover { background: #ffc966 }
+#board.aim { cursor: crosshair }
+.target {
+  position: absolute;
+  width: 9.5%;
+  min-height: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff4d6 23%, var(--amber) 25% 52%, #392e21 55% 78%, var(--amber) 80% 97%, transparent 100%);
+  box-shadow: 0 0 24px #ffb63f40;
+  cursor: crosshair;
+}
+.numbers {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 6px;
+  padding: 3%;
+}
+.tile {
+  background: #292b30;
+  border: 1px solid #404147;
+  font-weight: 750;
+  font-size: clamp(18px, 3vw, 30px);
+  border-radius: 8px;
+}
+.tile:enabled:hover { color: var(--amber); border-color: var(--amber) }
+.tile:disabled { background: #ffb63f0b; border-color: #ffb63f26; color: #ffb63f80; cursor: default }
+.signal { background: #442628; color: #ffaca0; font-weight: 800; font-size: clamp(32px, 5vw, 58px); letter-spacing: -.04em }
+.signal.go { background: var(--amber); color: #251a09 }
+@media (max-width: 470px) {
+  .target { width: 12% }
+}
+.foot { color: var(--muted); min-height: 48px; font-size: 14px; gap: 12px }
+#reset { color: var(--paper); font-weight: 650 }
+@media (max-width: 740px) {
+  body { width: min(92%, 540px) }
+  header { padding: 10px 0 }
+  main { display: block; padding: 18px 0 }
+  aside h1, aside p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  #choices { display: flex; gap: 6px }
+  #choices button { flex: 1; flex-direction: column; justify-content: center; padding: 9px 2px; gap: 6px; font-size: clamp(11px, 3.1vw, 15px) }
+  #choices svg { width: 19px }
+  .seed { border: 0; padding: 0; margin: 2px 2px 4px }
+  #board { aspect-ratio: 1 }
+  .score, .foot { padding: 0 13px; font-size: 14px; min-height: 44px }
+  .foot { font-size: 13px }
+  .intro p { font-size: 14px }
+  .numbers { gap: 4px }
+}
